@@ -27,6 +27,7 @@ MongoDb의 ORM이다. 하는 역할은 비슷하다고 보면 된다.
   - mongoose, prisma등 여러 사용할 수 있는 ODM들이 있지만, 결국 app 단계에서 작동하는 것들이라 본질적으로 MongoDb 자체를 설정하는 수준의 효과는 없고, nosql을 쓰는 의미를 많이 줄인다고 생각하여 사용하지 않는 것을 고려하고 있다.
   - 42stat의 경우, db에 write하는 app과 read하는 app이 분리가 되어있기 때문에, read하는 쪽에선 사용하는 것도 괜찮을 것으로 생각이 된다. 다만, MongoDb 자체 기능과, ODM의 기능 모두 공부해야 하는 어려움이 있다.
   - nestjs를 공부하면서, ODM없이 사용하는 것이 nestjs에 맞는 활용이라고 할 수 있을지 애매하다는 생각이 들었다. ODM을 사용하지 않으려는 가장 큰 이유는 save할 경우, mongoose로 정의한 schema에 해당하는 부분만 저장된다는 것. 단, backend에서 새로 어떤 데이터를 저장하는 경우, schema에 해당하지 않는 추가적인 데이터까지 저장해야 할 진 잘 모르겠다.
+    - 우선 mongodb에 연결하는 부분부터 적절하게 관리할 수 있을지 애매하단 생각이 들었다.
 
 ## Replication
 ### replication?
