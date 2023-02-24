@@ -25,3 +25,25 @@ typescript decorator들의 제약으로 인해, 직접 @Field등의 graphql용 d
 
 #### Accessing generated Schema
 HTTP listener 없이, graphql object를 가져와서 query를 실행할 수 있다.
+
+
+## Mongoose
+nestjs에서 제공하는 ORM(ODM)과의 연계되는 decorator들을 사용해서 db에 접근한다.<br/>
+DefinitionsClass를 통해, decorator가 처리하지 못하는 경우도 설정할 수 있다.
+
+### @Schema(graphql의 그것과 다르다...)
+class를 Schema라고 명시한다. 이름 + s를 붙인 이름의 collection을 사용한다.<br/>
+인자로 [Schema option](https://mongoosejs.com/docs/guide.html#options) object를 넣을 수 있다.
+
+### @Prop
+document의 property를 정의한다. Schema Types(mongoose의 type)을 따로 정의하지 않아도 typescript의 metadata reflection을 통해 기본적인 타입들은 호환이 된다.<br/>
+단, array나 중첩 object같은 복잡한 타입들은 직접 명시를 해줘야 한다.
+  - graphql에서 설정하던 것과 비슷한 맥락인듯.
+  - reflect는 javascript에도 있는 기능이다. 이를 typescript에서 metadata를 제공하는 용도로(컴파일하면 type 정보가 모두 없어지기 때문에) 사용하고, 여기에 netjs에서 추가로 구현을 더 해놓은 부분도 있다.
+
+인자로 [SchemaType options](https://mongoosejs.com/docs/guide.html#options) object를 넣을 수 있다.
+
+관계를 표현하기 위해서도 사용한다.
+
+raw definition을 넣을 수 있다. 필요한 경우 중 하나는 nested object지만 class로 표현되지 않는 상황이 있다.
+  - 하지만 되는 것을 떠나서 이렇게 하는게 맞는진 의문이 든다.
