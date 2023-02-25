@@ -47,3 +47,7 @@ document의 property를 정의한다. Schema Types(mongoose의 type)을 따로 �
 
 raw definition을 넣을 수 있다. 필요한 경우 중 하나는 nested object지만 class로 표현되지 않는 상황이 있다.
   - 하지만 되는 것을 떠나서 이렇게 하는게 맞는진 의문이 든다.
+
+### Population
+Schema를 정의할 때, type에 ref를 명시해서 관계를 알려줄 수 있다. 그리고 이를 통해 population을 수행하여 다른 document에서 데이터들을 가져올 수 있다.
+  -  단, 이러면 graphql과 엮어 쓸 경우, ref가 명시된 field를 무조건 가져와서, 다시 다른 document를 조회해야 하는 일이 생긴다.
