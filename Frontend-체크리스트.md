@@ -1,0 +1,5 @@
+- cors
+- graphql query 작성 후 npm run compile로 타입 만들어줘야 함 (https://www.apollographql.com/docs/react/development-testing/static-typing)
+- https
+- alpine 이미지 버전에 따라, python이나 기타 등등의 의존성이 부족할 수 있다. node-gyp 관련 에러가 나면 이런 부분에 대해 알아봐야함.
+- vscode에서 graphql 확장을 사용하면 syntax highlighting이 가능하다.
